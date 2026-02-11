@@ -1,0 +1,18 @@
+<section>
+  <h2>Tester un script Lua</h2>
+  <textarea id="lua-editor" placeholder="Écris ton script ici…"></textarea>
+  <button onclick="runLua()">Exécuter</button>
+  <pre id="output"></pre>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.15.0/ace.js"></script>
+<script>
+  const editor = ace.edit("lua-editor");
+  editor.session.setMode("ace/mode/lua");
+
+  function runLua() {
+    const code = editor.getValue();
+    document.getElementById("output").textContent = "Simulation: " + code;
+    // En vrai, on ne peut pas exécuter Lua directement dans le navigateur
+  }
+</script>
